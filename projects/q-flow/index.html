@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-Flow: Stable and Expressive Reinforcement Learning with Flow-Based Policy</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ======== HERO ======== -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="paper-title">Q-Flow: Stable and Expressive Reinforcement Learning with Flow-Based Policy</h1>
+
+      <div class="authors">
+        <span>JaeHyeok Doo</span>,
+        <span>Byeongguk Jeon</span>,
+        <span>Seonghyeon Ye</span>,
+        <span>Kimin Lee</span>,
+        <span>Minjoon Seo</span>
+      </div>
+
+      <div class="affiliation">arXiv 2026</div>
+
+      <div class="links">
+        <a href="https://arxiv.org/abs/2605.13435" class="btn" target="_blank">📄 Paper</a>
+        <a href="#" class="btn btn-outline" target="_blank">💻 Code (coming soon)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== TEASER ======== -->
+  <section class="section teaser">
+    <div class="container">
+      <h2 class="section-title">Can flow-based policies be both expressive <em>and</em> stable?</h2>
+      <p class="section-subtitle">
+        We show that the stability-expressivity trade-off stems from improper optimization — not from fundamental limitations.
+        Q-Flow resolves this through <strong>intermediate value learning</strong>, enabling full flow expressivity with stable, efficient training.
+      </p>
+
+      <!-- Toy experiment / teaser video placeholder -->
+      <div class="media-placeholder teaser-media">
+        <span>Teaser video or toy experiment figure (e.g. Swiss roll / Two spirals)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CHALLENGE ======== -->
+  <section class="section challenge">
+    <div class="container">
+      <h2 class="section-title">The Expressivity vs. Stability Dilemma</h2>
+      <p>
+        Flow-based policies offer superior representational capacity for offline RL — they can model complex,
+        multimodal action distributions that Gaussian policies cannot. However, naive gradient optimization
+        through numerical ODE solvers leads to severe instability.
+      </p>
+      <p>
+        Existing approaches are forced into an uncomfortable trade-off:
+      </p>
+      <ul class="challenge-list">
+        <li><strong>FBRAC</strong> — keeps full expressivity via backpropagation through time (BPTT), but suffers from instability when behavior cloning constraints weaken.</li>
+        <li><strong>FQL</strong> — achieves stability through one-step distillation, but sacrifices the representational power of flow models.</li>
+      </ul>
+
+      <!-- Dilemma figure placeholder -->
+      <div class="media-placeholder">
+        <span>Figure: 2D synthetic task (Swiss roll &amp; Two spirals) showing FBRAC instability vs. FQL capacity loss</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== METHOD ======== -->
+  <section class="section method">
+    <div class="container">
+      <h2 class="section-title">Intermediate Value Learning + Guidance</h2>
+      <p>
+        Q-Flow treats action generation as a <strong>hierarchical MDP</strong>: an outer environmental MDP over states and actions,
+        and an inner continuous-time flow MDP over the latent trajectory that generates each action.
+      </p>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Flow-Consistent Value</h3>
+          <p>
+            Because the flow is deterministic, the value is invariant along a policy-induced flow path.
+            Q-Flow learns intermediate value functions V<sup>π</sup>(s, x<sub>τ</sub>, τ) that explicitly
+            propagate environmental rewards to latent states along the trajectory.
+          </p>
+        </div>
+        <div class="method-card">
+          <h3>Intermediate Value Gradient Matching</h3>
+          <p>
+            Instead of BPTT, policy optimization uses guidance from learned intermediate values.
+            The target velocity field augments standard conditional flow matching with value gradients:
+          </p>
+          <div class="equation">
+            v<sub>target</sub> = (x<sub>1</sub> − x<sub>0</sub>) + (1/λ) ∇V<sup>π</sup>
+          </div>
+          <p>The guidance coefficient λ controls deviation from the dataset distribution.</p>
+        </div>
+      </div>
+
+      <!-- Method diagram placeholder -->
+      <div class="media-placeholder">
+        <span>Figure: Q-Flow method diagram / algorithm overview</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== RESULTS ======== -->
+  <section class="section results">
+    <div class="container">
+      <h2 class="section-title">Experimental Results</h2>
+
+      <h3 class="subsection-title">Standard Setting (OGBench)</h3>
+      <p>
+        Q-Flow achieves an average improvement of <strong>+10.6 percentage points</strong> over Flow Q-Learning (FQL),
+        with notable gains of +31% on antmaze-giant, +19% on puzzle-3x3, and +25% on humanoidmaze-medium.
+      </p>
+      <div class="media-placeholder">
+        <span>[Placeholder] Main results table — Standard Setting (OGBench)</span>
+      </div>
+
+      <h3 class="subsection-title">Advanced Setting</h3>
+      <p>
+        Under more challenging protocols with larger ensembles and sparse rewards,
+        Q-Flow achieves a <strong>+2.7%</strong> average improvement over the strongest baseline (QAM-E).
+      </p>
+      <div class="media-placeholder">
+        <span>[Placeholder] Results table — Advanced Setting</span>
+      </div>
+
+      <h3 class="subsection-title">Offline-to-Online RL</h3>
+      <p>
+        Q-Flow achieves a <strong>+23% average improvement</strong> over FQL during online adaptation
+        while preserving offline performance during fine-tuning.
+      </p>
+      <div class="media-placeholder">
+        <span>[Placeholder] Offline-to-Online results figure</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CITATION ======== -->
+  <section class="section citation">
+    <div class="container">
+      <h2 class="section-title">Citation</h2>
+      <pre class="bibtex">@article{doo2026qflow,
+  title     = {Q-Flow: Stable and Expressive Reinforcement Learning with Flow-Based Policy},
+  author    = {Doo, JaeHyeok and Jeon, Byeongguk and Ye, Seonghyeon and Lee, Kimin and Seo, Minjoon},
+  journal   = {arXiv preprint arXiv:2605.13435},
+  year      = {2026}
+}</pre>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Template inspired by <a href="https://github.com/jonbarron/website" target="_blank">Jon Barron's website</a>.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
