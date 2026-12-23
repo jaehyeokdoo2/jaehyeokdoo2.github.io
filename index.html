@@ -1,10 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>JaeHyeok Doo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JaeHyeok Doo</title>
+<meta name="author" content="JaeHyeok Doo">
+<meta name="description" content="JaeHyeok Doo — reinforcement learning for expressive generative policies and robot learning. KAIST AI.">
+<meta property="og:title" content="JaeHyeok Doo">
+<meta property="og:description" content="Reinforcement learning for expressive generative policies and robot learning.">
+<meta property="og:image" content="https://jaehyeokdoo2.github.io/images/profile.jpg">
+<link rel="icon" href="images/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111111;
+    --muted: #3a3a3a;
+    --faint: #666666;
+    --line: #e4e4e4;
+    --link: #2088CA;
+    --link-hover: #0d5c91;
+    --award: #c9510c;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body, td, th, tr, p, a, li, button, span {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 14px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+  a:hover, a:focus {
+    color: var(--link-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+  }
+
+  /* ---------- Header / Bio (Upper-right rectangular photo) ---------- */
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 36px;
+    margin-bottom: 32px;
+  }
+  .hero-bio {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .name {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .name-en {
+    font-size: 22px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .affiliation {
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .hero-bio p {
+    margin: 0 0 12px;
+  }
+  .hero-links {
+    margin: 16px 0 0;
+    color: var(--faint);
+  }
+  .hero-photo {
+    flex: 0 0 210px;
+    width: 210px;
+    padding-top: 6px;
+  }
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  /* ---------- Sections ---------- */
+  section {
+    margin-bottom: 34px;
+  }
+  h2 {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  /* ---------- Publications ---------- */
+  .pub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .chip {
+    font-size: 14px;
+    padding: 0 0 3px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    cursor: pointer;
+    background: none;
+    color: var(--faint);
+  }
+  .chip:hover {
+    color: var(--link);
+  }
+  .chip.on {
+    background: none;
+    color: var(--text);
+    font-weight: 700;
+    border-bottom-color: var(--link);
+  }
+  .legend {
+    font-size: 13px;
+    color: var(--faint);
+    margin-left: auto;
+  }
+
+  .pub {
+    padding: 13px 0;
+    border-bottom: 1px solid #efefef;
+  }
+  .pub:last-child { border-bottom: none; }
+  .pub.hidden { display: none; }
+
+  .pub-title {
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin: 0 0 3px;
+    color: var(--text);
+  }
+  .authors {
+    color: var(--muted);
+    margin: 0 0 3px;
+  }
+  .authors .me {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+  }
+  .venue {
+    margin: 0 0 4px;
+    color: var(--text);
+  }
+  .venue em { font-style: italic; }
+  .award {
+    color: var(--award);
+    font-weight: 700;
+  }
+
+  .pub-links {
+    margin: 0 0 5px;
+    color: var(--faint);
+  }
+  .tldr {
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+
+  /* ---------- Talks / Experience / Education ---------- */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 16px;
+    padding: 7px 0;
+  }
+  .row-title {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .row-date {
+    color: var(--faint);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .row-sub {
+    color: var(--muted);
+    grid-column: 1 / -1;
+  }
+
+  footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  footer span, footer a { font-size: 13px; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 680px) {
+    .hero {
+      flex-direction: column-reverse;
+      gap: 20px;
+    }
+    .hero-photo {
+      width: 150px;
+      flex-basis: auto;
+    }
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .legend {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>
 </head>
 <body>
-  <p><a href="/qflow/">Q-Flow project page</a></p>
+<div class="container">
+
+  <!-- ======================= HEADER / BIO ======================= -->
+  <header class="hero" id="about">
+    <div class="hero-bio">
+      <h1 class="name">JaeHyeok Doo <span class="name-en">(Jae Doo)</span></h1>
+      <p class="affiliation">MS Student, KAIST AI &nbsp;&middot;&nbsp; Incoming PhD Student, KAIST AI (Mar 2027)</p>
+
+      <p>
+        I work on <strong>reinforcement learning for expressive generative policies</strong>, such as flow- and
+        diffusion-based policies, and on bringing these methods to <strong>robot learning</strong>. My recent work
+        studies how to train flow policies with RL stably and efficiently, in both offline and offline-to-online
+        settings, and applies them to robotic manipulation.
+      </p>
+      <p>
+        I'm an MS student at the Kim Jaechul Graduate School of AI, KAIST, co-advised by
+        <a href="https://sites.google.com/view/kiminlee">Kimin Lee</a> and <a href="https://seominjoon.github.io/">Minjoon Seo</a>.
+        I'll continue at KAIST AI as a PhD student with Kimin Lee starting March 2027. Before moving to RL, I worked on large language models:
+        LLM pretraining as a foundation-model research intern at NAVER Cloud, listwise reranking, code ranking and
+        tree-structured reasoning.
+      </p>
+
+      <p class="hero-links">
+        <a href="mailto:jdoo2@kaist.ac.kr">jdoo2 [at] kaist.ac.kr</a> &nbsp;/&nbsp;
+        <a href="cv.pdf">CV</a> &nbsp;/&nbsp;
+        <a href="https://scholar.google.com/citations?user=RvFwdQp6OUsC&hl=en">Google Scholar</a> &nbsp;/&nbsp;
+        <a href="https://github.com/jaehyeokdoo2">GitHub</a> &nbsp;/&nbsp;
+        <a href="https://x.com/_jaehyeokdoo2">X</a> &nbsp;/&nbsp;
+        <a href="https://www.linkedin.com/in/jaehyeok-doo-5768a5231/">LinkedIn</a>
+      </p>
+    </div>
+
+    <div class="hero-photo">
+      <a href="images/profile.jpg">
+        <img src="images/profile.jpg" alt="Photo of JaeHyeok Doo"
+             onerror="this.onerror=null;this.src='https://github.com/jaehyeokdoo2.png?size=460';">
+      </a>
+    </div>
+  </header>
+
+  <!-- ======================= PUBLICATIONS ======================= -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub-controls" role="group" aria-label="Filter publications">
+      <button class="chip on" data-view="selected" type="button">Selected</button>
+      <button class="chip" data-view="all" type="button">All</button>
+      <span class="legend">* equal contribution</span>
+    </div>
+
+    <div id="pub-list">
+
+      <!-- ICLR 2027 (accepted) -->
+      <article class="pub" data-selected="true">
+        <p class="pub-title">What Matters for Value Guidance of Flow Policies in Reinforcement Learning?</p>
+        <p class="authors"><span class="me">JaeHyeok Doo</span>, Jesse Silverberg, Seonghyeon Ye, Glen Berseth, Kimin Lee</p>
+        <p class="venue"><em>International Conference on Learning Representations (<strong>ICLR</strong>), 2027</em></p>
+        <p class="pub-links"><a href="https://openreview.net/forum?id=04g6oMXEvT">OpenReview</a></p>
+        <p class="tldr">A controlled study of value guidance for flow policies in offline RL: the guidance signal decides which flow timesteps can be guided, and a few well-placed guidance steps match guiding at every step while cutting inference cost by up to 63%.</p>
+      </article>
+
+      <!-- Q-Flow -->
+      <article class="pub" data-selected="true">
+        <p class="pub-title">Q-Flow: Stable and Expressive Reinforcement Learning with Flow-based Policy</p>
+        <p class="authors"><span class="me">JaeHyeok Doo</span>, Byeongguk Jeon, Seonghyeon Ye, Kimin Lee, Minjoon Seo</p>
+        <p class="venue"><em>International Conference on Machine Learning (<strong>ICML</strong>), 2026</em><br>
+          <em>ICML 2026 Workshop on Decision-Making from Offline Datasets to Online Adaptation</em>, <span class="award">Spotlight</span> (oral talk)</p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2605.13435">arXiv</a> &nbsp;/&nbsp;
+          <a href="https://github.com/jaehyeokdoo2/qflow">Code</a> &nbsp;/&nbsp;
+          <a href="https://jaehyeokdoo2.github.io/qflow/">Project page</a> &nbsp;/&nbsp;
+          <a href="https://slideslive.com/39084346/qflow-stable-and-expressive-reinforcement-learning-with-flowbased-policy">Talk</a>
+        </p>
+        <p class="tldr">Propagates terminal action values to intermediate flow states, enabling stable policy optimization without backpropagating through the ODE solver.</p>
+      </article>
+
+      <!-- RoboWorld -->
+      <article class="pub" data-selected="true">
+        <p class="pub-title">RoboWorld: Fast and Reliable Neural Simulators for Generalist Robot Policy Evaluation</p>
+        <p class="authors">Byeongguk Jeon*, Seonghyeon Ye*, <span class="me">JaeHyeok Doo</span>, Sungdong Kim, Minjoon Seo, Hyungmok Son, Kimin Lee</p>
+        <p class="venue"><em>ICML 2026 F2S Workshop on Long-Horizon Video Generation</em></p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2607.01060">arXiv</a> &nbsp;/&nbsp;
+          <a href="https://byeongguks.github.io/RoboWorld/">Project page</a>
+        </p>
+        <p class="tldr">Evaluates generalist robot policies with closed-loop rollouts in a video world model scored by a VLM judge.</p>
+      </article>
+
+      <!-- TSLM -->
+      <article class="pub" data-selected="false">
+        <p class="pub-title">TSLM: Tree-Structured Language Modeling for Divergent Thinking</p>
+        <p class="authors">Doyoung Kim*, <span class="me">JaeHyeok Doo*</span>, Minjoon Seo</p>
+        <p class="venue"><em>International Conference on Learning Representations (<strong>ICLR</strong>), 2026</em></p>
+        <p class="pub-links"><a href="https://arxiv.org/abs/2601.22688">arXiv</a></p>
+      </article>
+
+      <!-- SweRank -->
+      <article class="pub" data-selected="false">
+        <p class="pub-title">SweRank: Software Issue Localization with Code Ranking</p>
+        <p class="authors">Revanth Gangi Reddy*, Tarun Suresh*, <span class="me">JaeHyeok Doo*</span>, Ye Liu, Xuan-Phi Nguyen, Yingbo Zhou, Semih Yavuz, Caiming Xiong, Heng Ji, Shafiq Joty</p>
+        <p class="venue"><em>International Conference on Learning Representations (<strong>ICLR</strong>), 2026</em></p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2505.07849">arXiv</a> &nbsp;/&nbsp;
+          <a href="https://github.com/SalesforceAIResearch/SweRank">Code</a>
+        </p>
+      </article>
+
+      <!-- SweRank+ -->
+      <article class="pub" data-selected="false">
+        <p class="pub-title">SweRank+: Multilingual, Multi-Turn Code Ranking for Software Issue Localization</p>
+        <p class="authors">Revanth Gangi Reddy*, Ye Liu*, Wenting Zhao, <span class="me">JaeHyeok Doo</span>, Tarun Suresh, Daniel Lee, Caiming Xiong, Yingbo Zhou, Semih Yavuz, Shafiq Joty</p>
+        <p class="venue"><em>arXiv Preprint, 2025</em></p>
+        <p class="pub-links">
+          <a href="https://arxiv.org/abs/2512.20482">arXiv</a> &nbsp;/&nbsp;
+          <a href="https://github.com/SalesforceAIResearch/SweRank">Code</a>
+        </p>
+      </article>
+
+      <!-- HyperCLOVA X THINK -->
+      <article class="pub" data-selected="false">
+        <p class="pub-title">HyperCLOVA X THINK Technical Report</p>
+        <p class="authors">NAVER Cloud HyperCLOVA X Team (contributor: <span class="me">JaeHyeok Doo</span>)</p>
+        <p class="venue"><em>arXiv Preprint, 2025</em></p>
+        <p class="pub-links"><a href="https://arxiv.org/abs/2506.22403">arXiv</a></p>
+      </article>
+
+      <!-- FIRST -->
+      <article class="pub" data-selected="false">
+        <p class="pub-title">FIRST: Faster Improved Listwise Reranking with Single Token Decoding</p>
+        <p class="authors">Revanth Gangi Reddy*, <span class="me">JaeHyeok Doo*</span>, Yifei Xu*, Md Arafat Sultan, Deevya Swain, Avirup Sil, Heng Ji</p>
+        <p class="venue"><em>Conference on Empirical Methods in Natural Language Processing (<strong>EMNLP</strong>), 2024</em></p>
+        <p class="pub-links">
+          <a href="https://aclanthology.org/2024.emnlp-main.491/">Paper</a> &nbsp;/&nbsp;
+          <a href="https://arxiv.org/abs/2406.15657">arXiv</a>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ======================= TALKS ======================= -->
+  <section id="talks">
+    <h2>Talks</h2>
+    <div class="row">
+      <span class="row-title">Q-Flow: Stable and Expressive RL with Flow-based Policy (workshop spotlight talk)</span>
+      <span class="row-date">Jul 6, 2026</span>
+      <span class="row-sub">ICML 2026 Workshop on Decision-Making from Offline Datasets to Online Adaptation &middot; <a href="https://slideslive.com/39084346/qflow-stable-and-expressive-reinforcement-learning-with-flowbased-policy">Video (SlidesLive)</a></span>
+    </div>
+  </section>
+
+  <!-- ======================= EXPERIENCE ======================= -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="row">
+      <span class="row-title">Graduate Research Assistant &middot; KAIST AI</span>
+      <span class="row-date">Mar 2025 – Present</span>
+      <span class="row-sub">Advised by Kimin Lee and Minjoon Seo. RL for flow-based policies and robot learning.</span>
+    </div>
+    <div class="row">
+      <span class="row-title">Foundation Model Research Intern &middot; NAVER Cloud</span>
+      <span class="row-date">Jan 2025 – Mar 2025</span>
+      <span class="row-sub">Large language model pretraining.</span>
+    </div>
+    <div class="row">
+      <span class="row-title">Undergraduate Researcher &middot; Lapis Labs (AI@UIUC)</span>
+      <span class="row-date">Feb 2023 – May 2024</span>
+      <span class="row-sub">Retrieval-augmented generation and LLM reranking for documents and code.</span>
+    </div>
+  </section>
+
+  <!-- ======================= EDUCATION ======================= -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="row">
+      <span class="row-title">PhD in Artificial Intelligence, KAIST</span>
+      <span class="row-date">Mar 2027 –</span>
+      <span class="row-sub">Kim Jaechul Graduate School of AI &middot; Advisor: Kimin Lee</span>
+    </div>
+    <div class="row">
+      <span class="row-title">MS in Artificial Intelligence, KAIST</span>
+      <span class="row-date">Feb 2025 – Feb 2027</span>
+      <span class="row-sub">Kim Jaechul Graduate School of AI &middot; Co-advised by Kimin Lee and Minjoon Seo</span>
+    </div>
+    <div class="row">
+      <span class="row-title">BS in Computer Science, University of Illinois Urbana-Champaign</span>
+      <span class="row-date">Aug 2018 – May 2024</span>
+      <span class="row-sub">High Honors &middot; GPA 3.91/4.0</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Last updated Dec 2026.</span>
+    <span>Design inspired by <a href="https://jonbarron.info/">Jon Barron</a>.</span>
+  </footer>
+
+</div>
+
+<script>
+  // Publications: Selected / All view
+  let view = 'selected';
+  const pubs = [...document.querySelectorAll('.pub')];
+  const viewChips = [...document.querySelectorAll('[data-view]')];
+  function renderPubs() {
+    pubs.forEach(p => {
+      p.classList.toggle('hidden', !(view === 'all' || p.dataset.selected === 'true'));
+    });
+    viewChips.forEach(c => c.classList.toggle('on', c.dataset.view === view));
+  }
+  viewChips.forEach(c => c.addEventListener('click', () => { view = c.dataset.view; renderPubs(); }));
+  renderPubs();
+</script>
 </body>
 </html>
