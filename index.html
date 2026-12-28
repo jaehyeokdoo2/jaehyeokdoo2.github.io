@@ -24,9 +24,9 @@
 <style>
   :root {
     --bg: #ffffff;
-    --text: #111111;
-    --muted: #3a3a3a;
-    --faint: #666666;
+    --text: #000000;
+    --muted: #222222;
+    --faint: #555555;
     --line: #e4e4e4;
     --link: #2088CA;
     --link-hover: #0d5c91;
@@ -46,8 +46,6 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   a {
@@ -174,7 +172,15 @@
     line-height: 1.4;
     font-weight: 700;
     margin: 0 0 3px;
-    color: var(--text);
+    color: var(--link);
+  }
+  .pub-title a {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--link);
+  }
+  .pub-title a:hover, .pub-title a:focus {
+    color: var(--link-hover);
   }
   .authors {
     color: var(--muted);
@@ -198,12 +204,8 @@
   }
 
   .pub-links {
-    margin: 0 0 5px;
+    margin: 0;
     color: var(--faint);
-  }
-  .tldr {
-    color: var(--muted);
-    margin: 4px 0 0;
   }
 
   /* ---------- Talks / Experience / Education ---------- */
@@ -268,19 +270,19 @@
       <p class="affiliation">MS Student, KAIST AI &nbsp;&middot;&nbsp; Incoming PhD Student, KAIST AI (Mar 2027)</p>
 
       <p>
-        Hi, I'm Jae! I am an MS student at KAIST AI, co-advised by
+        Hi, I'm JaeHyeok! I am an MS student at KAIST AI, co-advised by
         <a href="https://sites.google.com/view/kiminlee">Kimin Lee</a> and <a href="https://seominjoon.github.io/">Minjoon Seo</a>,
         and an incoming PhD student at KAIST AI with Kimin Lee (starting March 2027).
       </p>
       <p>
-        My research goal is to develop algorithms that enable robots to learn general-purpose skills and continually
-        improve from experience, including offline reinforcement learning, online RL fine-tuning, and post-training
+        My research goal is to develop algorithms that enable <strong>robots to learn general-purpose skills and continually
+        improve from experience</strong>, including offline reinforcement learning, online reinforcement learning fine-tuning, and post-training
         of robot foundation models.
       </p>
       <p>
-        Throughout my master's, I have worked particularly on <strong>reinforcement learning with flow-based policies</strong>,
-        studying how to stably and efficiently optimize and guide expressive generative policies. Prior to KAIST, I
-        received my bachelor's degree in Computer Science from the University of Illinois Urbana-Champaign in May 2024.
+        Throughout my master's, I have focused on <strong>reinforcement learning with flow-based policies</strong>,
+        studying how to stably and efficiently optimize and guide expressive generative policies for robotic manipulation.
+        Prior to KAIST, I received my bachelor's degree in Computer Science from the University of Illinois Urbana-Champaign in May 2024.
       </p>
 
       <p class="hero-links">
@@ -314,16 +316,15 @@
 
       <!-- ICLR 2027 (accepted) -->
       <article class="pub" data-selected="true">
-        <p class="pub-title">What Matters for Value Guidance of Flow Policies in Reinforcement Learning?</p>
+        <p class="pub-title"><a href="https://openreview.net/forum?id=04g6oMXEvT">What Matters for Value Guidance of Flow Policies in Reinforcement Learning?</a></p>
         <p class="authors"><span class="me">JaeHyeok Doo</span>, Jesse Silverberg, Seonghyeon Ye, Glen Berseth, Kimin Lee</p>
         <p class="venue"><em>International Conference on Learning Representations (<strong>ICLR</strong>), 2027</em></p>
         <p class="pub-links"><a href="https://openreview.net/forum?id=04g6oMXEvT">OpenReview</a></p>
-        <p class="tldr">A controlled study of value guidance for flow policies in offline RL: the guidance signal decides which flow timesteps can be guided, and a few well-placed guidance steps match guiding at every step while cutting inference cost by up to 63%.</p>
       </article>
 
       <!-- Q-Flow -->
       <article class="pub" data-selected="true">
-        <p class="pub-title">Q-Flow: Stable and Expressive Reinforcement Learning with Flow-based Policy</p>
+        <p class="pub-title"><a href="https://jaehyeokdoo2.github.io/qflow/">Q-Flow: Stable and Expressive Reinforcement Learning with Flow-based Policy</a></p>
         <p class="authors"><span class="me">JaeHyeok Doo</span>, Byeongguk Jeon, Seonghyeon Ye, Kimin Lee, Minjoon Seo</p>
         <p class="venue"><em>International Conference on Machine Learning (<strong>ICML</strong>), 2026</em><br>
           <em>ICML 2026 Workshop on Decision-Making from Offline Datasets to Online Adaptation</em>, <span class="award">Spotlight</span> (oral talk)</p>
@@ -333,24 +334,22 @@
           <a href="https://jaehyeokdoo2.github.io/qflow/">Project page</a> &nbsp;/&nbsp;
           <a href="https://slideslive.com/39084346/qflow-stable-and-expressive-reinforcement-learning-with-flowbased-policy">Talk</a>
         </p>
-        <p class="tldr">Propagates terminal action values to intermediate flow states, enabling stable policy optimization without backpropagating through the ODE solver.</p>
       </article>
 
       <!-- RoboWorld -->
       <article class="pub" data-selected="true">
-        <p class="pub-title">RoboWorld: Fast and Reliable Neural Simulators for Generalist Robot Policy Evaluation</p>
+        <p class="pub-title"><a href="https://byeongguks.github.io/RoboWorld/">RoboWorld: Fast and Reliable Neural Simulators for Generalist Robot Policy Evaluation</a></p>
         <p class="authors">Byeongguk Jeon*, Seonghyeon Ye*, <span class="me">JaeHyeok Doo</span>, Sungdong Kim, Minjoon Seo, Hyungmok Son, Kimin Lee</p>
         <p class="venue"><em>ICML 2026 F2S Workshop on Long-Horizon Video Generation</em></p>
         <p class="pub-links">
           <a href="https://arxiv.org/abs/2607.01060">arXiv</a> &nbsp;/&nbsp;
           <a href="https://byeongguks.github.io/RoboWorld/">Project page</a>
         </p>
-        <p class="tldr">Evaluates generalist robot policies with closed-loop rollouts in a video world model scored by a VLM judge.</p>
       </article>
 
       <!-- TSLM -->
       <article class="pub" data-selected="false">
-        <p class="pub-title">TSLM: Tree-Structured Language Modeling for Divergent Thinking</p>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2601.22688">TSLM: Tree-Structured Language Modeling for Divergent Thinking</a></p>
         <p class="authors">Doyoung Kim*, <span class="me">JaeHyeok Doo*</span>, Minjoon Seo</p>
         <p class="venue"><em>International Conference on Learning Representations (<strong>ICLR</strong>), 2026</em></p>
         <p class="pub-links"><a href="https://arxiv.org/abs/2601.22688">arXiv</a></p>
@@ -358,7 +357,7 @@
 
       <!-- SweRank -->
       <article class="pub" data-selected="false">
-        <p class="pub-title">SweRank: Software Issue Localization with Code Ranking</p>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2505.07849">SweRank: Software Issue Localization with Code Ranking</a></p>
         <p class="authors">Revanth Gangi Reddy*, Tarun Suresh*, <span class="me">JaeHyeok Doo*</span>, Ye Liu, Xuan-Phi Nguyen, Yingbo Zhou, Semih Yavuz, Caiming Xiong, Heng Ji, Shafiq Joty</p>
         <p class="venue"><em>International Conference on Learning Representations (<strong>ICLR</strong>), 2026</em></p>
         <p class="pub-links">
@@ -369,7 +368,7 @@
 
       <!-- SweRank+ -->
       <article class="pub" data-selected="false">
-        <p class="pub-title">SweRank+: Multilingual, Multi-Turn Code Ranking for Software Issue Localization</p>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2512.20482">SweRank+: Multilingual, Multi-Turn Code Ranking for Software Issue Localization</a></p>
         <p class="authors">Revanth Gangi Reddy*, Ye Liu*, Wenting Zhao, <span class="me">JaeHyeok Doo</span>, Tarun Suresh, Daniel Lee, Caiming Xiong, Yingbo Zhou, Semih Yavuz, Shafiq Joty</p>
         <p class="venue"><em>arXiv Preprint, 2025</em></p>
         <p class="pub-links">
@@ -380,7 +379,7 @@
 
       <!-- HyperCLOVA X THINK -->
       <article class="pub" data-selected="false">
-        <p class="pub-title">HyperCLOVA X THINK Technical Report</p>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2506.22403">HyperCLOVA X THINK Technical Report</a></p>
         <p class="authors">NAVER Cloud HyperCLOVA X Team (contributor: <span class="me">JaeHyeok Doo</span>)</p>
         <p class="venue"><em>arXiv Preprint, 2025</em></p>
         <p class="pub-links"><a href="https://arxiv.org/abs/2506.22403">arXiv</a></p>
@@ -388,7 +387,7 @@
 
       <!-- FIRST -->
       <article class="pub" data-selected="false">
-        <p class="pub-title">FIRST: Faster Improved Listwise Reranking with Single Token Decoding</p>
+        <p class="pub-title"><a href="https://aclanthology.org/2024.emnlp-main.491/">FIRST: Faster Improved Listwise Reranking with Single Token Decoding</a></p>
         <p class="authors">Revanth Gangi Reddy*, <span class="me">JaeHyeok Doo*</span>, Yifei Xu*, Md Arafat Sultan, Deevya Swain, Avirup Sil, Heng Ji</p>
         <p class="venue"><em>Conference on Empirical Methods in Natural Language Processing (<strong>EMNLP</strong>), 2024</em></p>
         <p class="pub-links">
@@ -404,7 +403,7 @@
   <section id="talks">
     <h2>Talks</h2>
     <div class="row">
-      <span class="row-title">Q-Flow: Stable and Expressive RL with Flow-based Policy (workshop spotlight talk)</span>
+      <span class="row-title"><a href="https://slideslive.com/39084346/qflow-stable-and-expressive-reinforcement-learning-with-flowbased-policy">Q-Flow: Stable and Expressive Reinforcement Learning with Flow-based Policy (workshop spotlight talk)</a></span>
       <span class="row-date">Jul 6, 2026</span>
       <span class="row-sub">ICML 2026 Workshop on Decision-Making from Offline Datasets to Online Adaptation &middot; <a href="https://slideslive.com/39084346/qflow-stable-and-expressive-reinforcement-learning-with-flowbased-policy">Video (SlidesLive)</a></span>
     </div>
@@ -416,7 +415,7 @@
     <div class="row">
       <span class="row-title">Graduate Research Assistant &middot; KAIST AI</span>
       <span class="row-date">Mar 2025 – Present</span>
-      <span class="row-sub">Advised by Kimin Lee and Minjoon Seo. RL for flow-based policies and robot learning.</span>
+      <span class="row-sub">Reinforcement learning for flow-based policies in robotic manipulation.</span>
     </div>
     <div class="row">
       <span class="row-title">Foundation Model Research Intern &middot; NAVER Cloud</span>
@@ -436,12 +435,12 @@
     <div class="row">
       <span class="row-title">PhD in Artificial Intelligence, KAIST</span>
       <span class="row-date">Mar 2027 –</span>
-      <span class="row-sub">Kim Jaechul Graduate School of AI &middot; Advisor: Kimin Lee</span>
+      <span class="row-sub">Kim Jaechul Graduate School of AI &middot; Advisor: <a href="https://sites.google.com/view/kiminlee">Kimin Lee</a></span>
     </div>
     <div class="row">
       <span class="row-title">MS in Artificial Intelligence, KAIST</span>
       <span class="row-date">Feb 2025 – Feb 2027</span>
-      <span class="row-sub">Kim Jaechul Graduate School of AI &middot; Co-advised by Kimin Lee and Minjoon Seo</span>
+      <span class="row-sub">Kim Jaechul Graduate School of AI &middot; Co-advised by <a href="https://sites.google.com/view/kiminlee">Kimin Lee</a> and <a href="https://seominjoon.github.io/">Minjoon Seo</a></span>
     </div>
     <div class="row">
       <span class="row-title">BS in Computer Science, University of Illinois Urbana-Champaign</span>
